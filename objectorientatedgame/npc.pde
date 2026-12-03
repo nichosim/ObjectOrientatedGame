@@ -1,11 +1,13 @@
 class NPC {
   
   PVector position;
+  PVector size;
   PVector velocity;
   
-  NPC() {
+  NPC(float tempX, float tempY) {
     
-    position = new PVector(width/2, 40);
+    position = new PVector(tempX, tempY);
+    size = new PVector(40, 40);
     //velocity = new PVector();
     
     
@@ -16,7 +18,7 @@ class NPC {
     strokeWeight(2);
     stroke(0);
     fill(0, 0, 255);
-    ellipse(position.x, position.y, 40, 40);
+    ellipse(position.x, position.y, size.x, size.y);
 
   }
   

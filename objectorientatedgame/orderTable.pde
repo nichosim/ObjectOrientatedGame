@@ -1,10 +1,12 @@
 class OrderTable { //create orderTable class
   
   PVector position; //create PVector for ordertable position
+  PVector size;
   
- OrderTable() { //declare orderTable constructor
+ OrderTable(float tempX, float tempY) { //declare orderTable constructor
   
-  position  = new PVector(0, 619); //declare pvector position
+  position  = new PVector(tempX, tempY); //declare pvector position
+  size = new PVector(250, 80);
  }
   
   void displayOrderTable() { //function to display ordertable
@@ -13,7 +15,7 @@ class OrderTable { //create orderTable class
     strokeWeight(2);
     stroke(0);
     fill(255);
-    rect(position.x, position.y, 250, 80); //use rect for ordertable using pvector position
+    rect(position.x, position.y, size.x, size.y); //use rect for ordertable using pvector position
     
   }
 }
