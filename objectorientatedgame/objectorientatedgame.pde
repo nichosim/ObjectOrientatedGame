@@ -1,6 +1,7 @@
 boolean isPlaying = true;
 
-Table table;
+ArrayList<Table> tables = new ArrayList<Table>(4);
+
 OrderTable orderTable;
 Player player;
 NPC npc;
@@ -10,7 +11,13 @@ NPC npc;
 void setup() {
   size(600, 700);
 
-  table = new Table();
+  for(int t = 0; t < 4; t++) {
+    tables.add(new Table(100, 175));
+    tables.add(new Table(500, 175));
+    tables.add(new Table(100, 425));
+    tables.add(new Table(500, 425));
+  }
+  
   orderTable = new OrderTable();
   player = new Player();
   npc = new NPC();
@@ -22,7 +29,11 @@ void draw() {
     background(255);
 
     //enviornment
-    table.displayTable();
+    for(int t = 0; t < tables.size(); t++) {
+      Table table = tables.get(t);
+      table.displayTable();
+    }
+    
     orderTable.displayOrderTable();
 
     //player

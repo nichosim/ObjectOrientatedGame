@@ -1,12 +1,11 @@
 class Table { //create class for table
   
   PVector position; //use pvector for table position
-  int x = 1; //filler numbers for now
-  int y = 1;
+  PVector size;
   
-Table() {
-  position = new PVector(x, y); //use later; position pvector declared
-  
+Table(float tempX, float tempY) {
+  position = new PVector(tempX, tempY);
+  size = new PVector(20, 20);
 }
 
 void displayTable() {
@@ -15,10 +14,10 @@ void displayTable() {
   strokeWeight(2);
   stroke(0);
   fill(210, 170, 110);
-  rect(width/2, height/2, 80, 50);
+  rect(position.x, position.y, size.x + 60, size.y + 30);
   //Above Chair
-  ellipse(width/2, height/2 - 40, 20, 20);
+  ellipse(position.x, position.y - 40, size.x, size.y);
   //Bottom Chair
-  ellipse(width/2, height/2 + 40, 20, 20);
+  ellipse(position.x, position.y + 40, size.x, size.y);
 }
 }
