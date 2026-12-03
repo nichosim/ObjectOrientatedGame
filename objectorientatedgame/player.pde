@@ -15,13 +15,15 @@ class Player {
  
  PVector position;
  PVector size;
- PVector velocity; //use for later
- PVector acceleration; //use for later
+ PVector velocity;
+ PVector acceleration;
  
  Player(float tempX, float tempY) {
  
  position = new PVector(tempX, tempY);
  size = new PVector(32, 40);
+ velocity = new PVector(10, 10);
+ acceleration = new PVector(4, 4);
  }
  
  void displayPlayerRegular() {
@@ -31,17 +33,19 @@ class Player {
  
  }
  
- void keyPressed() {
- 
- //waiter loops walking in direction of arrow or wasd keys
- }
- void displayPlayerHolding() {
- 
- }
- 
  void movePlayer() {
- 
+     
  }
+ 
+ void keyPressed() {
+   
+   if(keyCode == SHIFT) {
+    
+     position.add(acceleration);
+     
+   }
+ }
+ 
  
  void playerChecksEdges() {
  

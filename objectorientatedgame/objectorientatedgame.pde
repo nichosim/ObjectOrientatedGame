@@ -2,7 +2,7 @@ float gameTimer = 0; //value of the game time starts at 0
 float maxGameTimer = 180; //value caps at 180seconds
 
 float NPCTimer = 0; //npc timer starts at 0
-float maxNPCTimer = 10; //timer caps at 10 seconds
+float maxNPCTimer = 50; //timer caps at 10 seconds
 
 boolean isPlaying = false; //game is not playing
 
@@ -53,21 +53,36 @@ void draw() {
     NPCTimer += 1;
     if (NPCTimer > maxNPCTimer) {
       //reset timer
-      maxNPCTimer = 0;
+      NPCTimer = 0;
       //add NPC
-      npcs.add(new NPC(width/2, 150));
+      npcs.add(new NPC(width/2 + random(-100, 100), 150));
     }
 
       for (int n = 0; n < npcs.size(); n++) {
         NPC npc = npcs.get(n);
         npc.displayNPC();
       }
+      
+      if(npcs.size() > 3) {
+        maxNPCTimer = 1000000000;
+        } else {
+          maxNPCTimer = 40;
+        }
+        
     } else {
       background(0);
        notPlaying.displayNotPlaying();
+       
+       NPCTimer = 0;
+       if(npcs.size() > 0) {
+       npcs.clear();
     }
   }
+}
 
   void mousePressed() {
+    
+    if(mouseX > width/2 - 290/2 && mouseX < width/2 + 290/2 && mouseY > height/2 - 110/2 && mouseY < height/2 + 110/2) {
     isPlaying = !isPlaying;
+    }
   }
