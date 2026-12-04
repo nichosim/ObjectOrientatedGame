@@ -19,9 +19,8 @@ class NPC {
     ellipse(position.x, position.y, size.x, size.y);
   }
 
-  void moveNPC() {
-  }
-
   void dragNPC() {
+
+    ellipse(mouseX, mouseY, size.x, size.y);
   }
 }

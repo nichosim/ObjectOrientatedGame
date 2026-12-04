@@ -22,7 +22,7 @@ class Player {
 
     position = new PVector(tempX, tempY);
     size = new PVector(32, 40);
-    velocity = new PVector(10, 10);
+    velocity = new PVector(2, 2);
     acceleration = new PVector(4, 4);
   }
 
@@ -31,6 +31,30 @@ class Player {
     waiterRegular_front = loadImage("waiterRegular_front.png");
     image(waiterRegular_front, position.x, position.y, size.x, size.y);
   }
+
+  void playerMove(boolean up, boolean down, boolean left, boolean right, boolean SPRINT) {
+
+    if (up == true) {
+      position.y = position.y + velocity.y * -1;
+    }
+    if (down == true) {
+      position.y = position.y + velocity.y;
+    }
+
+    if (left == true) {
+      position.x = position.x + velocity.y *-1;
+    }
+    if (right == true) {
+      position.x = position.x + velocity.y;
+    }
+    if (SPRINT == true) {
+      velocity.add(acceleration);
+    } else {
+      velocity.x = 2;
+      velocity.y = 2;
+    }
+  }
+
 
   void playerChecksEdges() {
 

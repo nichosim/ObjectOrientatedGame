@@ -6,7 +6,7 @@ class OrderTable { //create orderTable class
   OrderTable(float tempX, float tempY) { //declare orderTable constructor
 
     position  = new PVector(tempX, tempY); //declare pvector position
-    size = new PVector(250, 80);
+    size = new PVector(250, 60);
   }
 
   void displayOrderTable() { //function to display ordertable
