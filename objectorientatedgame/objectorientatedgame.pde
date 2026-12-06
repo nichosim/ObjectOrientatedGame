@@ -4,9 +4,8 @@ float maxGameTimer = 180; //value caps at 180seconds
 float NPCTimer = 0; //npc timer starts at 0
 float maxNPCTimer = 50; //timer caps at 10 seconds
 
-int gameLength = 0;
-
 boolean isPlaying = false; //game is not playing
+//boolean statements for player movement
 boolean up  = false;
 boolean down = false;
 boolean left = false;
@@ -16,23 +15,24 @@ boolean SPRINT = false;
 ArrayList<Table> tables = new ArrayList<Table>(1); //arraylist of tables
 ArrayList<NPC> npcs = new ArrayList<NPC>(4); //arraylists of npcs
 
+//classes called
 NotPlaying notPlaying;
 OrderTable orderTable;
 Player player;
 
 void setup() {
-  size(500, 500);
-  imageMode(CENTER);
-
-  gameTimer += 1;
+  size(500, 500); //set canvas size to 500,500
+  imageMode(CENTER); //set pimages to be in centre mode
+  frameRate(60); //set the framerate at 60
 
   for (int t = 0; t < 4; t++) { //add tables to the array
-    tables.add(new Table(100, 140));
+    tables.add(new Table(100, 140)); //4 tables added at different positions
     tables.add(new Table(400, 140));
     tables.add(new Table(100, 320));
     tables.add(new Table(400, 320));
   }
 
+  //new objects with positions
   notPlaying = new NotPlaying(width/2, height/2);
 
   orderTable = new OrderTable(0, 439);
@@ -45,8 +45,10 @@ void draw() {
   if (isPlaying == true) {
 
     background(255);
+    gameTimer += 0.015; //for every frame, add this amount to the gameTimer, in decimal because framerate is high
+    println(gameTimer); //print in gameTimer to show the time that has passed
 
-    //floor tile
+    //floor tile using a for loop
     for (int tile1 = 1; tile1 > 0 && tile1 < 500; tile1 = tile1 + 80) {
       rectMode(CORNER);
       strokeWeight(1);
@@ -68,41 +70,50 @@ void draw() {
     }
 
     //enviornment
+    //an array of tables which are displayed by calling the displayTable function
     for (int t = 0; t < tables.size(); t++) {
       Table table = tables.get(t);
       table.displayTable();
     }
-
+    
+    //call displayOrderTable function
     orderTable.displayOrderTable();
 
     //player
+    //call player functions
     player.displayPlayerRegular();
-    player.playerMove(up, down, left, right, SPRINT);
+    player.playerMove(up, down, left, right, SPRINT); //pass booleans to player class & call playerMove function
 
     //NPC
-    NPCTimer += 1;
+    NPCTimer += 0.5; //add 1 for every frame that passes to the NPCTimer
+    //if NPCTimer is greater than maxNPCTimer than reset the timer and add NPC
     if (NPCTimer > maxNPCTimer) {
       //reset timer
       NPCTimer = 0;
-      //game timer
-      gameTimer+= 1;
       //add NPC
       npcs.add(new NPC(width/2, 50));
     }
-
+    
     for (int n = 0; n < npcs.size(); n++) {
       NPC npc = npcs.get(n);
       npc.displayNPC();
     }
-
+    
+    //if NPC array size exceeds 0(1), than set maxNPCTimer at unreachable point so no other NPCS spawn
     if (npcs.size() > 0) {
       maxNPCTimer = 1000000000;
     } else {
       maxNPCTimer = 40;
     }
+    
+    //if gameTimer is more or equal to maxGameTimer, end game
+    if (gameTimer >= maxGameTimer) {
+      isPlaying = false;
+    }
 
     //if game is not playing, do this
   } else {
+    gameTimer = 0;
     background(0);
     notPlaying.displayNotPlaying();
 
@@ -115,6 +126,8 @@ void draw() {
 }
 
 void keyPressed() {
+  
+  //movement for player WASD, arrows, and shift
 
   if (key == 'w' || keyCode == UP) {
     up = true;
@@ -137,9 +150,11 @@ void keyPressed() {
   }
 }
 
- void keyReleased() {
-   
-   if (key == 'w' || keyCode == UP) {
+void keyReleased() {
+  
+  //stop if not being pressed
+
+  if (key == 'w' || keyCode == UP) {
     up = false;
   }
 
@@ -158,8 +173,7 @@ void keyPressed() {
   if (keyCode == SHIFT) {
     SPRINT = false;
   }
-   
- }
+}
 
 void mousePressed() {
 
