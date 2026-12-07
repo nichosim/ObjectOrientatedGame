@@ -13,7 +13,9 @@ boolean right = false;
 boolean SPRINT = false;
 
 //NPC controls
-boolean drag = false;
+boolean drag = false; //boolean for if player is dragging an npc or not
+boolean npcSitting = false;
+float tableFull;
 
 ArrayList<Table> tables = new ArrayList<Table>(1); //arraylist of tables
 ArrayList<NPC> npcs = new ArrayList<NPC>(4); //arraylists of npcs
@@ -103,13 +105,14 @@ void draw() {
     for (int n = 0; n < npcs.size(); n++) {
       NPC npc = npcs.get(n);
       npc.displayNPC();
-      //pick up NPC
+      //if click on where NPC spawns, the array is cleared
       if ((mousePressed) && (mouseX > 230) && (mouseX < 270) && (mouseY > 0) && (mouseY < 70) && (npcs.size() > 0)) {
         npcs.clear();
-        drag = true;
+        drag = true; //set drag boolean to true
       }
     }
-
+    
+    //if drag is set to true, a npc will spawn under the mouse which can be dragged around the map
     if (drag == true) {
       dragNPC.drag();
     }
