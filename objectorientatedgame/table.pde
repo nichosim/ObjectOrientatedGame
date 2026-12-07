@@ -14,6 +14,7 @@ class Table { //create class for table
     strokeWeight(2);
     stroke(0);
     fill(210, 170, 110);
+    //Table
     rect(position.x, position.y, size.x + 60, size.y + 30);
     //Above Chair
     ellipse(position.x, position.y - 40, size.x, size.y);

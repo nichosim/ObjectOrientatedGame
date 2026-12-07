@@ -1,5 +1,7 @@
 class Player {
-
+  
+  //Player name is Evan, aww
+  
   //Sprites made in LibreSprite by me
   //Waiter busy PImages (holding food)
   PImage waiterBusy_front;

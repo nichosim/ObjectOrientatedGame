@@ -5,6 +5,7 @@ float NPCTimer = 0; //npc timer starts at 0
 float maxNPCTimer = 50; //timer caps at 10 seconds
 
 boolean isPlaying = false; //game is not playing
+
 //boolean statements for player movement
 boolean up  = false;
 boolean down = false;
@@ -15,8 +16,14 @@ boolean SPRINT = false;
 //NPC controls
 boolean drag = false; //boolean for if player is dragging an npc or not
 boolean npcSitting = false;
-float tableFull;
 
+//tables full
+boolean tableLeftTop = false;
+boolean tableRightTop = false;
+boolean tableLeftBottom = false;
+boolean tableRightBottom = false;
+
+//ArrayLists
 ArrayList<Table> tables = new ArrayList<Table>(1); //arraylist of tables
 ArrayList<NPC> npcs = new ArrayList<NPC>(4); //arraylists of npcs
 
@@ -25,6 +32,8 @@ NotPlaying notPlaying;
 OrderTable orderTable;
 Player player;
 DragNPC dragNPC;
+Floor floor;
+EatingNPC eatingNPC;
 
 void setup() {
   size(500, 500); //set canvas size to 500,500
@@ -32,20 +41,19 @@ void setup() {
   frameRate(60); //set the framerate at 60
 
   for (int t = 0; t < 4; t++) { //add tables to the array
-    tables.add(new Table(100, 140)); //4 tables added at different positions
-    tables.add(new Table(400, 140));
-    tables.add(new Table(100, 320));
-    tables.add(new Table(400, 320));
+    tables.add(new Table(100, 140)); //4 tables added at different positions; top left
+    tables.add(new Table(400, 140)); //top right
+    tables.add(new Table(100, 320)); //bottom left
+    tables.add(new Table(400, 320)); //bottom right
   }
 
   //new objects with positions
   notPlaying = new NotPlaying(width/2, height/2);
-
   orderTable = new OrderTable(0, 439);
-
   player = new Player(width/2, height/2);
-
   dragNPC = new DragNPC(mouseX, mouseY);
+  floor = new Floor();
+  eatingNPC = new EatingNPC();
 }
 
 void draw() {
@@ -56,26 +64,8 @@ void draw() {
     gameTimer += 0.015; //for every frame, add this amount to the gameTimer, in decimal because framerate is high
     println(gameTimer); //print in gameTimer to show the time that has passed
 
-    //floor tile using a for loop
-    for (int tile1 = 1; tile1 > 0 && tile1 < 500; tile1 = tile1 + 80) {
-      rectMode(CORNER);
-      strokeWeight(1);
-      stroke(0);
-      fill(240, 186, 186);
-      rect(tile1, 0, 40, 40); // top row
-      rect(tile1 + 40, 40, 40, 40); //second row
-      rect(tile1, 80, 40, 40); //third row
-      rect(tile1 + 40, 120, 40, 40); //fourth row
-      rect(tile1, 160, 40, 40); //fifth row
-      rect(tile1 + 40, 200, 40, 40); //sixth row
-      rect(tile1, 240, 40, 40); //seventh row
-      rect(tile1 + 40, 280, 40, 40); //eigth row
-      rect(tile1, 320, 40, 40); //ninth row
-      rect(tile1 + 40, 360, 40, 40); //tenth row
-      rect(tile1, 400, 40, 40); //eleventh row
-      rect(tile1 + 40, 440, 40, 40); //twelth row
-      rect(tile1, 480, 40, 40); //bottom row
-    }
+    //floor tiles
+    floor.displayFloor();
 
     //enviornment
     //an array of tables which are displayed by calling the displayTable function
@@ -116,6 +106,52 @@ void draw() {
     if (drag == true) {
       dragNPC.drag();
     }
+    
+    //if click on a table, then put npc at table
+    //for top left table
+    if((mousePressed) && (mouseX > 40) && (mouseX < 150) && (mouseY > 90) && (mouseY < 200) && (drag == true)) {
+      drag = false;
+      tableLeftTop = true; //make that table full
+    }
+    
+    //place npc at that table
+    if(tableLeftTop == true) {
+      eatingNPC.eatingNPCDisplay(100, 100);
+    }
+
+    //for top right table
+    if((mousePressed) && (mouseX > 340) && (mouseX < 440) && (mouseY > 90) && (mouseY < 200) && (drag == true)) {
+      drag = false;
+      tableRightTop = true;
+    }
+    
+    if(tableRightTop == true) {
+      eatingNPC.eatingNPCDisplay(400, 100);
+    }
+
+    //for bottom left table
+    if((mousePressed) && (mouseX > 40) && (mouseX < 150) && (mouseY > 260) && (mouseY < 370) && (drag == true)) {
+      drag = false;
+      tableLeftBottom = true;
+    }
+    
+    if(tableLeftBottom == true) {
+      eatingNPC.eatingNPCDisplay(100, 280);
+    }
+
+    //for bottom right table
+    if((mousePressed) && (mouseX > 340) && (mouseX < 440) && (mouseY > 260) && (mouseY < 370) && (drag == true)) {
+      drag = false;
+      tableRightBottom = true;
+    }
+    
+    if(tableRightBottom == true) {
+      eatingNPC.eatingNPCDisplay(400, 280);
+    }
+
+    //for order table
+   // if((mousePressed) && (mouseX > 40) && (mouseX < 140) && (mouseY > 90) && (mouseY < 200) && (drag == true)) {
+     // drag = false;
 
 
     //if NPC array size exceeds 0(1), than set maxNPCTimer at unreachable point so no other NPCS spawn
@@ -129,17 +165,6 @@ void draw() {
     if (gameTimer >= maxGameTimer) {
       isPlaying = false;
     }
-
-    //for top left table
-    //if(mousePressed && mouseX >
-
-    //for top right table
-
-    //for bottom left table
-
-    //for bottom right table
-
-    //for order table
 
     //if game is not playing, do this
   } else {
@@ -207,14 +232,8 @@ void keyReleased() {
 
 void mousePressed() {
 
-  if (mouseX > width/2 - 290/2 && mouseX < width/2 + 290/2 && mouseY > height/2 - 110/2 && mouseY < height/2 + 110/2) {
-    isPlaying = !isPlaying;
+  if (isPlaying == false && mouseX > width/2 - 290/2 && mouseX < width/2 + 290/2 && mouseY > height/2 - 110/2 && mouseY < height/2 + 110/2) {
+    isPlaying = true;
     //if mouse is over a certain area, set the boolean to opposite of what it is currently at (true to false; false to true)
-
-    //this was supposed to be the if mousepressed on npc, despawn it and then spawn dragNPC at mouse location
-    //and then it would've been, if dragNPC and then click at (insert location of a table) despawn dragNPC and spawn foodNPC
-    /*if(isPlaying = true && npcs.size() > 1 && gameTimer <= 5 &&) {
-     npcs.clear();
-     } */
   }
 }
