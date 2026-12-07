@@ -1,3 +1,4 @@
+//Timers
 float gameTimer = 0; //value of the game time starts at 0
 float maxGameTimer = 180; //value caps at 180seconds
 
@@ -5,6 +6,9 @@ float NPCTimer = 0; //npc timer starts at 0
 float maxNPCTimer = 50; //timer caps at 10 seconds
 
 boolean isPlaying = false; //game is not playing
+
+float score = 0; //score player starts with at start of game
+float minimumScore = 1000; //minimum score needed to win game
 
 //boolean statements for player movement
 boolean up  = false;
@@ -14,8 +18,13 @@ boolean right = false;
 boolean SPRINT = false;
 
 //NPC controls
-boolean drag = false; //boolean for if player is dragging an npc or not
-boolean npcSitting = false;
+boolean drag = false; //boolean for if player is dragging an NPC or not
+boolean npcSitting = false; //if NPC is sitting down at a table or not
+boolean npcWaiting = false; //if NPC is waiting for food or not
+
+//Player actions
+boolean takeOrder = false; //if player has recieved an order from a sitting NPC
+boolean cookFood = false; //if food is being cooked or not
 
 //tables full
 boolean tableLeftTop = false;
