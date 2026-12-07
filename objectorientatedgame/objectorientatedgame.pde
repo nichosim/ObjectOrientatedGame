@@ -101,57 +101,57 @@ void draw() {
         drag = true; //set drag boolean to true
       }
     }
-    
+
     //if drag is set to true, a npc will spawn under the mouse which can be dragged around the map
     if (drag == true) {
       dragNPC.drag();
     }
-    
+
     //if click on a table, then put npc at table
     //for top left table
-    if((mousePressed) && (mouseX > 40) && (mouseX < 150) && (mouseY > 90) && (mouseY < 200) && (drag == true)) {
+    if ((mousePressed) && (mouseX > 40) && (mouseX < 150) && (mouseY > 90) && (mouseY < 200) && (drag == true)) {
       drag = false;
       tableLeftTop = true; //make that table full
     }
-    
+
     //place npc at that table
-    if(tableLeftTop == true) {
+    if (tableLeftTop == true) {
       eatingNPC.eatingNPCDisplay(100, 100);
     }
 
     //for top right table
-    if((mousePressed) && (mouseX > 340) && (mouseX < 440) && (mouseY > 90) && (mouseY < 200) && (drag == true)) {
+    if ((mousePressed) && (mouseX > 340) && (mouseX < 440) && (mouseY > 90) && (mouseY < 200) && (drag == true)) {
       drag = false;
       tableRightTop = true;
     }
-    
-    if(tableRightTop == true) {
+
+    if (tableRightTop == true) {
       eatingNPC.eatingNPCDisplay(400, 100);
     }
 
     //for bottom left table
-    if((mousePressed) && (mouseX > 40) && (mouseX < 150) && (mouseY > 260) && (mouseY < 370) && (drag == true)) {
+    if ((mousePressed) && (mouseX > 40) && (mouseX < 150) && (mouseY > 260) && (mouseY < 370) && (drag == true)) {
       drag = false;
       tableLeftBottom = true;
     }
-    
-    if(tableLeftBottom == true) {
+
+    if (tableLeftBottom == true) {
       eatingNPC.eatingNPCDisplay(100, 280);
     }
 
     //for bottom right table
-    if((mousePressed) && (mouseX > 340) && (mouseX < 440) && (mouseY > 260) && (mouseY < 370) && (drag == true)) {
+    if ((mousePressed) && (mouseX > 340) && (mouseX < 440) && (mouseY > 260) && (mouseY < 370) && (drag == true)) {
       drag = false;
       tableRightBottom = true;
     }
-    
-    if(tableRightBottom == true) {
+
+    if (tableRightBottom == true) {
       eatingNPC.eatingNPCDisplay(400, 280);
     }
 
     //for order table
-   // if((mousePressed) && (mouseX > 40) && (mouseX < 140) && (mouseY > 90) && (mouseY < 200) && (drag == true)) {
-     // drag = false;
+    // if((mousePressed) && (mouseX > 40) && (mouseX < 140) && (mouseY > 90) && (mouseY < 200) && (drag == true)) {
+    // drag = false;
 
 
     //if NPC array size exceeds 0(1), than set maxNPCTimer at unreachable point so no other NPCS spawn
