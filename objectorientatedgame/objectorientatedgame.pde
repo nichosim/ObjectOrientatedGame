@@ -12,6 +12,9 @@ boolean left = false;
 boolean right = false;
 boolean SPRINT = false;
 
+//NPC controls
+boolean drag = false;
+
 ArrayList<Table> tables = new ArrayList<Table>(1); //arraylist of tables
 ArrayList<NPC> npcs = new ArrayList<NPC>(4); //arraylists of npcs
 
@@ -19,6 +22,7 @@ ArrayList<NPC> npcs = new ArrayList<NPC>(4); //arraylists of npcs
 NotPlaying notPlaying;
 OrderTable orderTable;
 Player player;
+DragNPC dragNPC;
 
 void setup() {
   size(500, 500); //set canvas size to 500,500
@@ -38,6 +42,8 @@ void setup() {
   orderTable = new OrderTable(0, 439);
 
   player = new Player(width/2, height/2);
+
+  dragNPC = new DragNPC(mouseX, mouseY);
 }
 
 void draw() {
@@ -75,7 +81,7 @@ void draw() {
       Table table = tables.get(t);
       table.displayTable();
     }
-    
+
     //call displayOrderTable function
     orderTable.displayOrderTable();
 
@@ -93,23 +99,44 @@ void draw() {
       //add NPC
       npcs.add(new NPC(width/2, 50));
     }
-    
+
     for (int n = 0; n < npcs.size(); n++) {
       NPC npc = npcs.get(n);
       npc.displayNPC();
+      //pick up NPC
+      if ((mousePressed) && (mouseX > 230) && (mouseX < 270) && (mouseY > 0) && (mouseY < 70) && (npcs.size() > 0)) {
+        npcs.clear();
+        drag = true;
+      }
     }
-    
+
+    if (drag == true) {
+      dragNPC.drag();
+    }
+
+
     //if NPC array size exceeds 0(1), than set maxNPCTimer at unreachable point so no other NPCS spawn
     if (npcs.size() > 0) {
       maxNPCTimer = 1000000000;
     } else {
       maxNPCTimer = 40;
     }
-    
+
     //if gameTimer is more or equal to maxGameTimer, end game
     if (gameTimer >= maxGameTimer) {
       isPlaying = false;
     }
+
+    //for top left table
+    //if(mousePressed && mouseX >
+
+    //for top right table
+
+    //for bottom left table
+
+    //for bottom right table
+
+    //for order table
 
     //if game is not playing, do this
   } else {
@@ -126,7 +153,7 @@ void draw() {
 }
 
 void keyPressed() {
-  
+
   //movement for player WASD, arrows, and shift
 
   if (key == 'w' || keyCode == UP) {
@@ -151,7 +178,7 @@ void keyPressed() {
 }
 
 void keyReleased() {
-  
+
   //stop if not being pressed
 
   if (key == 'w' || keyCode == UP) {

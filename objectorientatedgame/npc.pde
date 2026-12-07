@@ -18,12 +18,5 @@ class NPC {
     fill(0, 0, 255);
     ellipse(position.x, position.y, size.x, size.y);
   }
-
-  void dragNPC() {
-    //if mouse clicks on the area where NPCS spawn, then the first NPC in an array is cleared
-    //this function is then called, which follows players mouse
-    //if mouse clicks over an area which contains a table, then this function stops being displayed
-
-    ellipse(mouseX, mouseY, size.x, size.y);
-  }
 }
+  

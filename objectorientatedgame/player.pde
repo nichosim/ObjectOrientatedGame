@@ -23,7 +23,7 @@ class Player {
     position = new PVector(tempX, tempY);
     size = new PVector(32, 40);
     velocity = new PVector(2, 2);
-    acceleration = new PVector(4, 4);
+    acceleration = new PVector(0.5, 0.5);
   }
 
   void displayPlayerRegular() {
@@ -48,16 +48,30 @@ class Player {
       position.x = position.x + velocity.y;
     }
     if (SPRINT == true) {
-      velocity.add(acceleration);
+      acceleration.limit(0.5); //limit sprint to 0.5
+      velocity.add(acceleration); //if spritning, add acceleration
+      //sprinting is a little wonky, you have to press wasd or arrows before and then press sprint button to work :(
     } else {
       velocity.x = 2;
       velocity.y = 2;
     }
+    position.x = constrain(position.x, 0+32/2, 500-32/2); //constrain x position to stay on screen
+    position.y = constrain(position.y, 0+40/2, 500-40/2); //cpnstrain y position to stay on screen
   }
 
 
-  void playerChecksEdges() {
-
+  void playerChecksTables() {
     //use constrain to stop player from going off edge
+    //if(position.x or position.y in this table)
+    //put position here
+
+    //if(position.x or position.y in this table)
+    //put position here
+
+    //if(position.x or position.y in this table)
+    //put position here
+
+    //if(position.x or position.y in this table)
+    //put position here
   }
 }
