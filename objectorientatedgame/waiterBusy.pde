@@ -1,21 +1,11 @@
-class Player {
+class WaiterBusy {
 
-  //Player name is Evan, aww
+  //just copied waiterRegular code and changed it to say waiterBusy instead so i dont have to recode it
 
   //Sprites made in LibreSprite by me
   //Waiter busy PImages (holding food)
   PImage waiterBusy_front;
   PImage[] waiterBusyWalk;
-  //PImage waiterBusy_side;
-  // PImage waiterBusy_walk1;
-  //PImage waiterBusy_walk2;
-
-  //Waiter regular PImages (not holding food)
-  PImage waiterRegular_front;
-  PImage[] waiterRegularWalk;
-  // PImage waiterRegular_side;
-  // PImage waiterRegular_walk1;
-  // PImage waiterRegular_walk2;
 
   PVector position;
   PVector size;
@@ -26,28 +16,28 @@ class Player {
   boolean walkRight = false;
   int waiterFrame;
 
-  Player(float tempX, float tempY) {
+  WaiterBusy(float tempX, float tempY) {
 
     position = new PVector(tempX, tempY);
     size = new PVector(32, 40);
     velocity = new PVector(2, 2);
     acceleration = new PVector(0.5, 0.5);
 
-    waiterRegularWalk = new PImage[3];
-    waiterRegularWalk[0] = loadImage("waiterRegular_side.png"); ////this from the spriteSwapping part 4 noMatrix complete
-    waiterRegularWalk[1] = loadImage("waiterRegular_walk1.png");
-    waiterRegularWalk[2] = loadImage("waiterRegular_walk2.png");
+    waiterBusyWalk = new PImage[3];
+    waiterBusyWalk[0] = loadImage("waiterBusy_side.png"); ////this from the spriteSwapping part 4 noMatrix complete
+    waiterBusyWalk[1] = loadImage("waiterBusy_walk1.png");
+    waiterBusyWalk[2] = loadImage("waiterBusy_walk2.png");
 
-    waiterRegular_front = loadImage("waiterRegular_front.png");
+    waiterBusy_front = loadImage("waiterBusy_front.png");
   }
 
-  void displayPlayerRegular() {
+  void displayWaiterBusy() {
 
     if (frameCount % 20 == 0) {
-      waiterFrame = (waiterFrame + 1) % waiterRegularWalk.length; //this from the spriteSwapping part 4 noMatrix complete
+      waiterFrame = (waiterFrame + 1) % waiterBusyWalk.length; //this from the spriteSwapping part 4 noMatrix complete
     }
   }
-  void playerMove(boolean up, boolean down, boolean left, boolean right, boolean SPRINT) {
+  void waiterBusyMove(boolean up, boolean down, boolean left, boolean right, boolean SPRINT) {
 
     if (up == true) {
       position.y = position.y + velocity.y * -1;
@@ -58,12 +48,12 @@ class Player {
 
     if (left == true) {
       walkLeft = true;
-      image(waiterRegularWalk[waiterFrame], position.x, position.y, size.x, size.y);
+      image(waiterBusyWalk[waiterFrame], position.x, position.y, size.x, size.y);
       position.x = position.x + velocity.y *-1;
     } else {
       walkLeft = false;
       if (walkRight == false) {
-        image(waiterRegular_front, position.x, position.y, size.x, size.y);
+        image(waiterBusy_front, position.x, position.y, size.x, size.y);
       }
     }
 
@@ -71,13 +61,13 @@ class Player {
       walkRight = true;
       //pushMatrix();
       //scale(-1, 1);
-      image(waiterRegularWalk[waiterFrame], position.x, position.y, size.x, size.y);
+      image(waiterBusyWalk[waiterFrame], position.x, position.y, size.x, size.y);
       position.x = position.x + velocity.y;
       //popMatrix();
     } else {
       walkRight = false;
       if (walkLeft == false) {
-        image(waiterRegular_front, position.x, position.y, size.x, size.y);
+        image(waiterBusy_front, position.x, position.y, size.x, size.y);
       }
     }
 
@@ -94,7 +84,7 @@ class Player {
   }
 
 
-  void playerChecksTables() {
+  void waiterBusyChecksTables() {
     //use constrain to stop player from going off edge
     //if(position.x or position.y in this table)
     //put position here

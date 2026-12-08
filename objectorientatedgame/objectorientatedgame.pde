@@ -7,6 +7,10 @@ float maxNPCTimer = 50; //timer caps at 10 seconds
 
 boolean isPlaying = false; //game is not playing
 
+//Player sprites
+boolean waiterRegularSpawn = false;
+boolean waiterBusySpawn = false;
+
 float score = 0; //score player starts with at start of game
 float minimumScore = 1000; //minimum score needed to win game
 
@@ -39,7 +43,8 @@ ArrayList<NPC> npcs = new ArrayList<NPC>(4); //arraylists of npcs
 //classes called
 NotPlaying notPlaying;
 OrderTable orderTable;
-Player player;
+WaiterRegular waiterRegular;
+WaiterBusy waiterBusy;
 DragNPC dragNPC;
 Floor floor;
 EatingNPC eatingNPC;
@@ -59,7 +64,8 @@ void setup() {
   //new objects with positions
   notPlaying = new NotPlaying(width/2, height/2);
   orderTable = new OrderTable(0, 439);
-  player = new Player(width/2, height/2);
+  waiterRegular = new WaiterRegular(width/2, height/2);
+  waiterBusy = new WaiterBusy(width/2, height/2);
   dragNPC = new DragNPC(mouseX, mouseY);
   floor = new Floor();
   eatingNPC = new EatingNPC();
@@ -70,6 +76,7 @@ void draw() {
   if (isPlaying == true) {
 
     background(255);
+    waiterRegularSpawn = true;
     gameTimer += 0.015; //for every frame, add this amount to the gameTimer, in decimal because framerate is high
     println(gameTimer); //print in gameTimer to show the time that has passed
 
@@ -88,9 +95,10 @@ void draw() {
 
     //player
     //call player functions
-    player.displayPlayerRegular();
-    player.playerMove(up, down, left, right, SPRINT); //pass booleans to player class & call playerMove function
-
+    if (waiterRegularSpawn == true) {
+      waiterRegular.displayWaiterRegular();
+      waiterRegular.waiterRegularMove(up, down, left, right, SPRINT); //pass booleans to waiterRegular class & call WaiterRegularMove function
+    }
     //NPC
     NPCTimer += 0.5; //add 1 for every frame that passes to the NPCTimer
     //if NPCTimer is greater than maxNPCTimer than reset the timer and add NPC
