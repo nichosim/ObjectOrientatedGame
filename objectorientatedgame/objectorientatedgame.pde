@@ -3,14 +3,30 @@ float gameTimer = 0; //value of the game time starts at 0
 float maxGameTimer = 180; //value caps at 180seconds
 
 float NPCTimer = 0; //npc timer starts at 0
-float maxNPCTimer = 50; //timer caps at 10 seconds
+float maxNPCTimer = 50; //timer caps at 50 seconds
 
+//table top left
+float orderTimer1 = 0; //timer for NPCS ordering food
+
+//table top right
+float orderTimer2 = 0; //timer for NPCS ordering food
+
+//table bottom left
+float orderTimer3 = 0; //timer for NPCS ordering food
+
+//table bottom right
+float orderTimer4 = 0; //timer for NPCS ordering food
+
+float maxOrderTimer = 50; //timer caps at 50 seconds
+
+//Start condition
 boolean isPlaying = false; //game is not playing
 
 //Player sprites
 boolean waiterRegularSpawn = false;
 boolean waiterBusySpawn = false;
 
+//Score
 float score = 0; //score player starts with at start of game
 float minimumScore = 1000; //minimum score needed to win game
 
@@ -27,6 +43,10 @@ boolean npcSitting = false; //if NPC is sitting down at a table or not
 boolean npcWaiting = false; //if NPC is waiting for food or not
 
 //Player actions
+boolean sendOrder1 = false;
+boolean sendOrder2 = false;
+boolean sendOrder3 = false;
+boolean sendOrder4 = false;
 boolean takeOrder = false; //if player has recieved an order from a sitting NPC
 boolean cookFood = false; //if food is being cooked or not
 
@@ -48,6 +68,8 @@ WaiterBusy waiterBusy;
 DragNPC dragNPC;
 Floor floor;
 EatingNPC eatingNPC;
+Soup soup;
+Order order;
 
 void setup() {
   size(500, 500); //set canvas size to 500,500
@@ -69,6 +91,8 @@ void setup() {
   dragNPC = new DragNPC(mouseX, mouseY);
   floor = new Floor();
   eatingNPC = new EatingNPC();
+  soup = new Soup();
+  order = new Order();
 }
 
 void draw() {
@@ -134,6 +158,7 @@ void draw() {
     //place npc at that table
     if (tableLeftTop == true) {
       eatingNPC.eatingNPCDisplay(100, 100);
+      orderTimer1 += 0.15; //start counting the timer for NPC to order
     }
 
     //for top right table
@@ -144,6 +169,7 @@ void draw() {
 
     if (tableRightTop == true) {
       eatingNPC.eatingNPCDisplay(400, 100);
+      orderTimer2 += 0.15; //start counting the timer for NPC to order
     }
 
     //for bottom left table
@@ -154,6 +180,7 @@ void draw() {
 
     if (tableLeftBottom == true) {
       eatingNPC.eatingNPCDisplay(100, 280);
+      orderTimer3 += 0.15; //start counting the timer for NPC to order
     }
 
     //for bottom right table
@@ -164,11 +191,56 @@ void draw() {
 
     if (tableRightBottom == true) {
       eatingNPC.eatingNPCDisplay(400, 280);
+      orderTimer4 += 0.15; //start counting the timer for NPC to order
     }
+
 
     //for order table
     // if((mousePressed) && (mouseX > 40) && (mouseX < 140) && (mouseY > 90) && (mouseY < 200) && (drag == true)) {
     // drag = false;
+
+    //if orderTimers equal to max then set them 0 and display order
+    if (orderTimer1 >= maxOrderTimer) {
+
+      orderTimer1 -= 0.15; //stop timer
+      sendOrder1 = true; //set send order to true
+      if (sendOrder1 == true) {
+        order.displayOrder(60, 60); //spawn order request
+      }
+    }
+
+    if (orderTimer2 >= maxOrderTimer) {
+
+      orderTimer2 -= 0.15; //stop timer
+      sendOrder2 = true; //set send order to true
+      if (sendOrder2 == true) {
+        order.displayOrder(360, 60); //spawn order request
+      }
+    }
+
+    if (orderTimer3 >= maxOrderTimer) {
+
+      orderTimer3 -= 0.15; //stop timer
+      sendOrder3 = true; //set send order to true
+      if (sendOrder3 == true) {
+        order.displayOrder(60, 240); //spawn order request
+      }
+    }
+
+    if (orderTimer4 >= maxOrderTimer) {
+
+      orderTimer4 -= 0.15;
+      sendOrder4 = true; //set send order to true
+      if (sendOrder4 == true) {
+        order.displayOrder(360, 240); //spawn order request
+      }
+    }
+    
+    cookFood = true;
+
+    if (cookFood == true) {
+      soup.displaySoup(50, 460);
+    }
 
 
     //if NPC array size exceeds 0(1), than set maxNPCTimer at unreachable point so no other NPCS spawn
