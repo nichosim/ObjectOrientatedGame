@@ -59,11 +59,11 @@ class WaiterBusy {
 
     if (right == true) {
       walkRight = true;
-      //pushMatrix();
-      //scale(-1, 1);
-      image(waiterBusyWalk[waiterFrame], position.x, position.y, size.x, size.y);
+      pushMatrix();
+      scale(-1, 1);
+      image(waiterBusyWalk[waiterFrame], -position.x, position.y, size.x, size.y);
       position.x = position.x + velocity.y;
-      //popMatrix();
+      popMatrix();
     } else {
       walkRight = false;
       if (walkLeft == false) {

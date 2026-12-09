@@ -28,7 +28,7 @@ boolean waiterBusySpawn = false;
 
 //Score
 float score = 0; //score player starts with at start of game
-float minimumScore = 1000; //minimum score needed to win game
+float minimumScore = 400; //minimum score needed to win game
 
 //boolean statements for player movement
 boolean up  = false;
@@ -43,12 +43,17 @@ boolean npcSitting = false; //if NPC is sitting down at a table or not
 boolean npcWaiting = false; //if NPC is waiting for food or not
 
 //Player actions
-boolean sendOrder1 = false;
+boolean sendOrder1 = false; //if order is being requested or not
 boolean sendOrder2 = false;
 boolean sendOrder3 = false;
 boolean sendOrder4 = false;
 boolean takeOrder = false; //if player has recieved an order from a sitting NPC
 boolean cookFood = false; //if food is being cooked or not
+boolean beingServed1 = false; //if npc has had order taken or not
+boolean beingServed2 = false;
+boolean beingServed3 = false;
+boolean beingServed4 = false;
+boolean dragFood = false; //if order is being picked up or not
 
 //tables full
 boolean tableLeftTop = false;
@@ -102,7 +107,7 @@ void draw() {
     background(255);
     waiterRegularSpawn = true;
     gameTimer += 0.015; //for every frame, add this amount to the gameTimer, in decimal because framerate is high
-    println(gameTimer); //print in gameTimer to show the time that has passed
+    println(orderTimer1); //print in gameTimer to show the time that has passed
 
     //floor tiles
     floor.displayFloor();
@@ -194,13 +199,8 @@ void draw() {
       orderTimer4 += 0.15; //start counting the timer for NPC to order
     }
 
-
-    //for order table
-    // if((mousePressed) && (mouseX > 40) && (mouseX < 140) && (mouseY > 90) && (mouseY < 200) && (drag == true)) {
-    // drag = false;
-
     //if orderTimers equal to max then set them 0 and display order
-    if (orderTimer1 >= maxOrderTimer) {
+    if ((orderTimer1 >= maxOrderTimer) && (beingServed1 == false)) {
 
       orderTimer1 -= 0.15; //stop timer
       sendOrder1 = true; //set send order to true
@@ -209,7 +209,7 @@ void draw() {
       }
     }
 
-    if (orderTimer2 >= maxOrderTimer) {
+    if ((orderTimer2 >= maxOrderTimer) && (beingServed2 == false)) {
 
       orderTimer2 -= 0.15; //stop timer
       sendOrder2 = true; //set send order to true
@@ -218,7 +218,7 @@ void draw() {
       }
     }
 
-    if (orderTimer3 >= maxOrderTimer) {
+    if ((orderTimer3 >= maxOrderTimer) && (beingServed3 == false)) {
 
       orderTimer3 -= 0.15; //stop timer
       sendOrder3 = true; //set send order to true
@@ -227,7 +227,7 @@ void draw() {
       }
     }
 
-    if (orderTimer4 >= maxOrderTimer) {
+    if ((orderTimer4 >= maxOrderTimer) && (beingServed4 == false)) {
 
       orderTimer4 -= 0.15;
       sendOrder4 = true; //set send order to true
@@ -235,13 +235,53 @@ void draw() {
         order.displayOrder(360, 240); //spawn order request
       }
     }
-    
-    cookFood = true;
+
+
+    //if click on table and the table has an order sent and cookFood is false, then cookFood is true and orderSent is false
+    if ((mousePressed) && (mouseX > 40) && (mouseX < 150) && (mouseY > 90) && (mouseY < 200) && (tableLeftTop == true) && (sendOrder1 == true) && (cookFood == false)) {
+      cookFood = true;
+      beingServed1 = true;
+    }
+
+    //for top right table
+    if ((mousePressed) && (mouseX > 340) && (mouseX < 440) && (mouseY > 90) && (mouseY < 200) && (tableRightTop == true) && (sendOrder2 == true) && (cookFood == false)) {
+      cookFood = true;
+      beingServed2 = true;
+    }
+
+    //for bottom left table
+    if ((mousePressed) && (mouseX > 40) && (mouseX < 150) && (mouseY > 260) && (mouseY < 370) && (tableLeftBottom == true) && (sendOrder3 == true) && (cookFood == false)) {
+      cookFood = true;
+      beingServed3 = true;
+    }
+
+    //for bottom right table
+    if ((mousePressed) && (mouseX > 340) && (mouseX < 440) && (mouseY > 260) && (mouseY < 370) && (tableRightBottom == true) && (sendOrder4 == true) && (cookFood == false)) {
+      cookFood = true;
+      beingServed4 = true;
+    }
 
     if (cookFood == true) {
       soup.displaySoup(50, 460);
     }
 
+    //if click on order table, pick up food
+    if ((mousePressed) && (mouseX > 0) && (mouseX < width/2 + 10) && (mouseY > height/2 + 175)) {
+      cookFood = false;
+      dragFood = true;
+    }
+    
+    //food spawns is dragged at mouse location
+    if (dragFood == true) {
+      soup.displaySoup(mouseX, mouseY);
+    }
+    
+    //if click here, place food
+    //start eating timer
+    //if eating timer exceeds max, npctable = false and tablesoup = false and add 100 score
+    
+    //if score is equal to or greater than 400, win screen
+    //if score is less than 400, fail screen
 
     //if NPC array size exceeds 0(1), than set maxNPCTimer at unreachable point so no other NPCS spawn
     if (npcs.size() > 0) {
@@ -249,12 +289,10 @@ void draw() {
     } else {
       maxNPCTimer = 40;
     }
-
     //if gameTimer is more or equal to maxGameTimer, end game
     if (gameTimer >= maxGameTimer) {
       isPlaying = false;
     }
-
     //if game is not playing, do this
   } else {
     gameTimer = 0;
