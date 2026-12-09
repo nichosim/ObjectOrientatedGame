@@ -1,6 +1,7 @@
 class WaiterBusy {
 
   //just copied waiterRegular code and changed it to say waiterBusy instead so i dont have to recode it
+  //nvm im not even gonna use this sigh :(
 
   //Sprites made in LibreSprite by me
   //Waiter busy PImages (holding food)

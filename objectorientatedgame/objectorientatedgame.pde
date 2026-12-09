@@ -1,3 +1,8 @@
+//You play as a little waiter. You can move with WASD and arrow keys. You can press sprint to run
+//The blue dots are customers which can be picked up and dropped at tables by clicking on them
+//The customers are hungry! Serve them by recieving their orders and delievering them
+//Score 400 points to win!
+
 //Timers
 float gameTimer = 0; //value of the game time starts at 0
 float maxGameTimer = 180; //value caps at 180seconds
@@ -19,8 +24,16 @@ float orderTimer4 = 0; //timer for NPCS ordering food
 
 float maxOrderTimer = 50; //timer caps at 50 seconds
 
+float eatingTimer1 = 0; //amount of time NPCs eat for
+float eatingTimer2 = 0;
+float eatingTimer3 = 0;
+float eatingTimer4 = 0;
+float maxEatingTimer = 50; //caps at 50 seconds
+
 //Start condition
 boolean isPlaying = false; //game is not playing
+boolean winGame = false; //game won or not
+boolean failGame = false; //game failed or not
 
 //Player sprites
 boolean waiterRegularSpawn = false;
@@ -48,12 +61,19 @@ boolean sendOrder2 = false;
 boolean sendOrder3 = false;
 boolean sendOrder4 = false;
 boolean takeOrder = false; //if player has recieved an order from a sitting NPC
+
 boolean cookFood = false; //if food is being cooked or not
+
 boolean beingServed1 = false; //if npc has had order taken or not
 boolean beingServed2 = false;
 boolean beingServed3 = false;
 boolean beingServed4 = false;
 boolean dragFood = false; //if order is being picked up or not
+
+boolean eatingFood1 = false;
+boolean eatingFood2 = false;
+boolean eatingFood3 = false;
+boolean eatingFood4 = false;
 
 //tables full
 boolean tableLeftTop = false;
@@ -75,6 +95,8 @@ Floor floor;
 EatingNPC eatingNPC;
 Soup soup;
 Order order;
+Win win;
+Fail fail;
 
 void setup() {
   size(500, 500); //set canvas size to 500,500
@@ -98,6 +120,8 @@ void setup() {
   eatingNPC = new EatingNPC();
   soup = new Soup();
   order = new Order();
+  win = new Win(width/2, height/2 + 100);
+  fail = new Fail(width/2, height/2 + 100);
 }
 
 void draw() {
@@ -107,7 +131,7 @@ void draw() {
     background(255);
     waiterRegularSpawn = true;
     gameTimer += 0.015; //for every frame, add this amount to the gameTimer, in decimal because framerate is high
-    println(orderTimer1); //print in gameTimer to show the time that has passed
+    println(eatingTimer1); //print in gameTimer to show the time that has passed
 
     //floor tiles
     floor.displayFloor();
@@ -270,18 +294,97 @@ void draw() {
       cookFood = false;
       dragFood = true;
     }
-    
+
     //food spawns is dragged at mouse location
     if (dragFood == true) {
       soup.displaySoup(mouseX, mouseY);
     }
+
+    ////if click here, place food, for top left table
+    if ((mousePressed) && (mouseX > 40) && (mouseX < 150) && (mouseY > 90) && (mouseY < 200) && (tableLeftTop == true) && (dragFood == true)) {
+      dragFood = false;
+      eatingFood1 = true;
+    }
+
+    //for top right table
+    if ((mousePressed) && (mouseX > 340) && (mouseX < 440) && (mouseY > 90) && (mouseY < 200) && (tableRightTop == true) && (dragFood == true)) {
+      dragFood = false;
+      eatingFood2 = true;
+    }
+
+    //for bottom left table
+    if ((mousePressed) && (mouseX > 40) && (mouseX < 150) && (mouseY > 260) && (mouseY < 370) && (tableLeftBottom == true) && (dragFood == true)) {
+      dragFood = false;
+      eatingFood3 = true;
+    }
+
+    //for bottom right table
+    if ((mousePressed) && (mouseX > 340) && (mouseX < 440) && (mouseY > 260) && (mouseY < 370) && (tableRightBottom == true) && (dragFood == true)) {
+      dragFood = false;
+      eatingFood4 = true;
+    }
+
+    //if eating food is true, display soup at clicked table location
+    //top left table
+    if (eatingFood1 == true) {
+      soup.displaySoup(100, 135);
+      eatingTimer1 += 0.15;
+    }
     
-    //if click here, place food
-    //start eating timer
-    //if eating timer exceeds max, npctable = false and tablesoup = false and add 100 score
+    //top right table
+    if (eatingFood2 == true) {
+      soup.displaySoup(400, 135);
+      eatingTimer2 += 0.15;
+    }
     
-    //if score is equal to or greater than 400, win screen
-    //if score is less than 400, fail screen
+    //bottom left table
+    if (eatingFood3 == true) {
+      soup.displaySoup(100, 315);
+      eatingTimer3 += 0.15;
+    }
+    
+    //bottom right table
+    if (eatingFood4 == true) {
+      soup.displaySoup(400, 315);
+      eatingTimer4 += 0.15;
+    }
+    
+    //if eating timer equal or exceeds max then get rid of npc and food and add to score
+    //top left table
+    if (eatingTimer1 >= maxEatingTimer) {
+      eatingFood1 = false; //get rid of food
+      tableLeftTop = false; //get rid of NPC
+      score = score + 100; //add score
+    }
+    //top right table
+    if (eatingTimer2 >= maxEatingTimer) {
+      eatingFood2 = false;
+      tableRightTop = false;
+      score = score + 100;
+    }
+    //bottom left table
+    if (eatingTimer3 >= maxEatingTimer) {
+      eatingFood3 = false;
+      tableLeftBottom = false;
+      score = score + 100;
+    }
+    //bottom right table
+    if (eatingTimer4 >= maxEatingTimer) {
+      eatingFood4 = false;
+      tableRightBottom = false;
+      score = score + 100;
+    }
+    
+    //if score bigger than minimumScore
+    if (score >= minimumScore) {
+      winGame = true;
+      isPlaying = false;
+    } else {
+      if ((score < minimumScore) && (gameTimer >= maxGameTimer)) {
+        failGame = true;
+        isPlaying = false;
+      }
+    }
 
     //if NPC array size exceeds 0(1), than set maxNPCTimer at unreachable point so no other NPCS spawn
     if (npcs.size() > 0) {
@@ -290,9 +393,10 @@ void draw() {
       maxNPCTimer = 40;
     }
     //if gameTimer is more or equal to maxGameTimer, end game
-    if (gameTimer >= maxGameTimer) {
-      isPlaying = false;
-    }
+    //if (gameTimer >= maxGameTimer) {
+    //  isPlaying = false;
+    //  }
+
     //if game is not playing, do this
   } else {
     gameTimer = 0;
@@ -304,6 +408,13 @@ void draw() {
     if (npcs.size() > 0) {
       npcs.clear();
     }
+    //if (winGame == true) {
+     // win.displayWin();
+   // }
+
+   // if (failGame == true) {
+     // fail.displayFail();
+   // }
   }
 }
 
@@ -361,6 +472,8 @@ void mousePressed() {
 
   if (isPlaying == false && mouseX > width/2 - 290/2 && mouseX < width/2 + 290/2 && mouseY > height/2 - 110/2 && mouseY < height/2 + 110/2) {
     isPlaying = true;
+    winGame = false;
+    failGame = false;
     //if mouse is over a certain area, set the boolean to opposite of what it is currently at (true to false; false to true)
   }
 }
