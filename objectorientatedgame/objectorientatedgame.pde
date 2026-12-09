@@ -298,6 +298,7 @@ void draw() {
     //food spawns is dragged at mouse location
     if (dragFood == true) {
       soup.displaySoup(mouseX, mouseY);
+      cookFood = false;
     }
 
     ////if click here, place food, for top left table
